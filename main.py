@@ -1,4 +1,5 @@
 """Спектральный анализ сетевого трафика."""
+
 import argparse
 import sys
 from pathlib import Path

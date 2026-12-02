@@ -1,4 +1,5 @@
 """Ручное ДПФ (без FFT), поиск пиков и тригонометрический многочлен."""
+
 import numpy as np
 
 
@@ -15,7 +16,9 @@ def _angles(orders: np.ndarray, n: int) -> np.ndarray:
     return 2 * np.pi * orders[:, None] * np.arange(n) / n
 
 
-def fourier_coefficients(series: np.ndarray, k_max: int) -> tuple[np.ndarray, np.ndarray]:
+def fourier_coefficients(
+    series: np.ndarray, k_max: int
+) -> tuple[np.ndarray, np.ndarray]:
     """Вычислить коэффициенты Фурье a_k и b_k для k = 0..k_max по формулам ДПФ.
 
     :param series: одномерный массив временного ряда
@@ -48,4 +51,6 @@ def trig_polynomial(a: np.ndarray, b: np.ndarray, n: int, order: int) -> np.ndar
     :return: одномерный массив значений приближения длиной n
     """
     angle = _angles(np.arange(1, order + 1), n)
-    return a[0] / 2 + a[1 : order + 1] @ np.cos(angle) + b[1 : order + 1] @ np.sin(angle)
+    return (
+        a[0] / 2 + a[1 : order + 1] @ np.cos(angle) + b[1 : order + 1] @ np.sin(angle)
+    )

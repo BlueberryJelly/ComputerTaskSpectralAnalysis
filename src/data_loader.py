@@ -1,4 +1,5 @@
 """Загрузка временного ряда."""
+
 from pathlib import Path
 
 import numpy as np
@@ -12,7 +13,7 @@ def load_traffic(path: Path) -> np.ndarray:
 
     :param path: путь к csv файлу
     :raises FileNotFoundError: файл не существует
-    :raises ValueError: недопустимое расширение, отсутствует колонка traffic 
+    :raises ValueError: недопустимое расширение, отсутствует колонка traffic
         или в ней есть пропуски
     :return: одномерный массив замеров пак/с
     """

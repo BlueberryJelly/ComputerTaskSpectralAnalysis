@@ -1,8 +1,9 @@
 """Модуль для построения и сохранения графиков анализа трафика."""
+
 from pathlib import Path
 
-import numpy as np
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -32,8 +33,9 @@ def plot_series(series: np.ndarray, path: Path) -> None:
     _save_plot(path)
 
 
-def plot_spectrum(amplitudes: np.ndarray, path: Path,
-                  title: str = "Амплитудный спектр") -> None:
+def plot_spectrum(
+    amplitudes: np.ndarray, path: Path, title: str = "Амплитудный спектр"
+) -> None:
     """Построить и сохранить гистограмму амплитудного спектра A_k для k = 1..K.
 
     Нулевая гармоника (постоянная составляющая при k=0) исключена из графика.
@@ -51,8 +53,9 @@ def plot_spectrum(amplitudes: np.ndarray, path: Path,
     _save_plot(path)
 
 
-def plot_approximation(series: np.ndarray, approx: np.ndarray, order: int,
-                       path: Path) -> None:
+def plot_approximation(
+    series: np.ndarray, approx: np.ndarray, order: int, path: Path
+) -> None:
     """Построить и сохранить график исходного ряда и его тригонометрического приближения.
 
     :param series: исходный одномерный массив временного ряда
