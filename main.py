@@ -5,12 +5,10 @@ from pathlib import Path
 
 import numpy as np
 
+from src.config import K_MAX, ORDERS
 from src.data_loader import load_traffic
 from src.fourier import find_peaks, fourier_coefficients, trig_polynomial
 from src.plotting import plot_approximation, plot_series, plot_spectrum
-
-K_MAX = 50
-ORDERS = (2, 20)
 
 
 def run(csv_path: Path, out_dir: Path) -> None:
@@ -21,6 +19,7 @@ def run(csv_path: Path, out_dir: Path) -> None:
     :raises FileNotFoundError: если csv_path не существует
     :raises ValueError: если данные в CSV некорректны
     """
+    out_dir.mkdir(parents=True, exist_ok=True)
     series = load_traffic(csv_path)
     a, b = fourier_coefficients(series, K_MAX)
     amplitudes = np.hypot(a, b)
