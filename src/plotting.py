@@ -32,18 +32,20 @@ def plot_series(series: np.ndarray, path: Path) -> None:
     _save_plot(path)
 
 
-def plot_spectrum(amplitudes: np.ndarray, path: Path) -> None:
+def plot_spectrum(amplitudes: np.ndarray, path: Path,
+                  title: str = "Амплитудный спектр") -> None:
     """Построить и сохранить гистограмму амплитудного спектра A_k для k = 1..K.
 
     Нулевая гармоника (постоянная составляющая при k=0) исключена из графика.
 
     :param amplitudes: массив амплитуд гармоник, где индекс 0 соответствует k=0
     :param path: файл для сохранения графика
+    :param title: заголовок графика
     """
     plt.figure(figsize=(10, 4))
     k_values = np.arange(1, amplitudes.size)
     plt.bar(k_values, amplitudes[1:])
-    plt.title("Амплитудный спектр")
+    plt.title(title)
     plt.xlabel("номер гармоники k")
     plt.ylabel("A_k")
     _save_plot(path)
