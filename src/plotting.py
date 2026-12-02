@@ -71,3 +71,67 @@ def plot_approximation(
     plt.ylabel("пакетов/с")
     plt.legend()
     _save_plot(path)
+
+
+def plot_pole_zero(zeros: np.ndarray, poles: np.ndarray, path: Path) -> None:
+    """Построить и сохранить нули и полюса на плоскости с единичной окружностью.
+
+    :param zeros: комплексные нули фильтра
+    :param poles: комплексные полюса фильтра
+    :param path: файл для сохранения графика
+    """
+    plt.figure(figsize=(6, 6))
+    circle = np.exp(2j * np.pi * np.linspace(0, 1, 361))
+    plt.plot(circle.real, circle.imag, color="0.5", label="|z| = 1")
+    plt.scatter(
+        zeros.real,
+        zeros.imag,
+        facecolors="none",
+        edgecolors="tab:blue",
+        s=90,
+        label="нули",
+    )
+    plt.scatter(
+        poles.real, poles.imag, marker="x", color="tab:red", s=90, label="полюса"
+    )
+    plt.axhline(0, color="0.8", lw=0.8)
+    plt.axvline(0, color="0.8", lw=0.8)
+    plt.gca().set_aspect("equal")
+    plt.title("Нули и полюса фильтра")
+    plt.xlabel("Re z")
+    plt.ylabel("Im z")
+    plt.legend(loc="lower left")
+    _save_plot(path)
+
+
+def plot_response(response: np.ndarray, path: Path) -> None:
+    """Построить и сохранить АЧХ |H(z_k)| для k = 0..N/2.
+
+    :param response: комплексные значения H(z_k), k = 0..N-1
+    :param path: файл для сохранения графика
+    """
+    plt.figure(figsize=(10, 4))
+    half = response[: response.size // 2 + 1]
+    plt.plot(np.abs(half))
+    plt.title("АЧХ фильтра |H(z_k)|")
+    plt.xlabel("номер гармоники k")
+    plt.ylabel("|H|")
+    plt.grid(alpha=0.3)
+    _save_plot(path)
+
+
+def plot_filtering(series: np.ndarray, filtered: np.ndarray, path: Path) -> None:
+    """Построить и сохранить исходный и отфильтрованный ряды.
+
+    :param series: исходный ряд
+    :param filtered: отфильтрованный ряд
+    :param path: файл для сохранения графика
+    """
+    plt.figure(figsize=(10, 4))
+    plt.plot(series, color="0.7", label="исходный traffic")
+    plt.plot(filtered, color="tab:green", lw=1.2, label="после фильтра y")
+    plt.title("Фильтрация аномальной частоты")
+    plt.xlabel("временная точка")
+    plt.ylabel("пакетов/с")
+    plt.legend()
+    _save_plot(path)
